@@ -27,8 +27,8 @@ use crate::{
     system_tray, windows_lifecycle,
 };
 
-const HOST_ADDRESS: &str = "127.0.0.1:4317";
-const HOST_URL: &str = "http://127.0.0.1:4317";
+const HOST_ADDRESS: &str = "127.0.0.1:4337";
+const HOST_URL: &str = "http://127.0.0.1:4337";
 const PROTOCOL_VERSION: u32 = 1;
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(15);
 const SHUTDOWN_TIMEOUT: Duration = Duration::from_secs(12);
@@ -279,7 +279,7 @@ impl HostSupervisor {
             .command(std::env::current_exe().map_err(|error| StartError::Spawn(error.to_string()))?)
             .args([codetether_posix_supervisor::GUARDIAN_ARGUMENT]);
         let command = command
-            .args(["--port", "4317", "--origin", origin])
+            .args(["--port", "4337", "--origin", origin])
             .env("CODETETHER_DESKTOP_MANAGED", "1");
         let command = match std::env::var("CODETETHER_CONTROL_PLANE_URL")
             .ok()
@@ -493,8 +493,8 @@ impl StartError {
                 format!("Host sidecar is missing at {}", path.display())
             }
             Self::Spawn(message) => format!("Host spawn failed: {message}"),
-            Self::ExistingCodeTetherHost => "a CodeTether-compatible Host owns port 4317".into(),
-            Self::PortConflict => "an unknown service owns port 4317".into(),
+            Self::ExistingCodeTetherHost => "a CodeTether-compatible Host owns port 4337".into(),
+            Self::PortConflict => "an unknown service owns port 4337".into(),
         }
     }
 }

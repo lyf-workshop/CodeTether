@@ -3,7 +3,7 @@
   "plugins": {
     "deep-link": {
       "desktop": {
-        "schemes": ["codetether"]
+        "schemes": ["codetether-w0e-native-check"]
       }
     }
   }

@@ -71,7 +71,7 @@ async function main(): Promise<void> {
       // never inherit production Relay registration. Normal Desktop stays 4317/4318.
       ...(arguments_.port === 0
         ? { supervisorPort: 0, supervisorRelay: null }
-        : {}),
+        : { supervisorPort: 4338, supervisorRelay: null }),
       ...(desktopManaged
         ? {
             signHostPresence: (
